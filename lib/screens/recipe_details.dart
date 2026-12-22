@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mis_lab2/models/recipe.dart';
+import 'package:mis_lab2/screens/favorites_screen.dart';
+import 'package:mis_lab2/services/favourites_service.dart';
 import 'package:mis_lab2/services/recipe_service.dart';
 
 class RecipeDetails extends StatefulWidget {
@@ -53,6 +55,7 @@ class _RecipeDetailsState extends State<RecipeDetails> {
     if (_isLoading) {
       body = const Center(child: CircularProgressIndicator());
     } else if (_errorMessage != null) {
+
       body = Center(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -115,7 +118,38 @@ class _RecipeDetailsState extends State<RecipeDetails> {
         title: Text(
           widget.mealId != null ? 'Recipe Details' : 'Random Recipe Details',
         ),
+        actions: [
+          IconButton(
+              tooltip: 'Favorites',
+            icon: const Icon(Icons.bookmarks_outlined),
+            onPressed: (){
+                Navigator.push(context,
+                    MaterialPageRoute(
+                        builder: (_)=>const FavoritesScreen()));
+            },
+          ),
+          if(_recipe!=null)
+            ListenableBuilder(listenable: FavoritesService.instance,
+                builder: (context,_) {
+                  final recipe=_recipe!;
+                  final isFave=FavoritesService.instance.isFavourite(recipe.id);
+                  return IconButton(
+                    icon: Icon(
+                      isFave? Icons.favorite : Icons.favorite_border,
+                      color: isFave? Colors.red:null,
+                    ),
+                    tooltip: isFave? 'Remove from favorites' : 'Add to favorites',
+                    onPressed: (){
+                      FavoritesService.instance.toggleFavourite(recipe);
+                    },
+                  );
+                }
+
+            )
+
+        ],
       ),
+
       body: body,
     );
   }

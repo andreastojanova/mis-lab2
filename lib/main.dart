@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mis_lab2/models/category.dart';
+import 'package:mis_lab2/screens/favorites_screen.dart';
 import 'package:mis_lab2/screens/recipe_details.dart';
 import 'package:mis_lab2/services/category_service.dart';
 import 'package:mis_lab2/widgets/categories_grid.dart';
@@ -86,10 +87,7 @@ class _MyHomePageState extends State<MyHomePage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                _errorMessage!,
-                textAlign: TextAlign.center,
-              ),
+              Text(_errorMessage!, textAlign: TextAlign.center),
               const SizedBox(height: 12),
               ElevatedButton(
                 onPressed: _loadCategoryList,
@@ -114,12 +112,12 @@ class _MyHomePageState extends State<MyHomePage> {
               suffixIcon: _searchQuery.isEmpty
                   ? null
                   : IconButton(
-                icon: const Icon(Icons.clear),
-                onPressed: () {
-                  _searchController.clear();
-                  setState(() => _searchQuery = '');
-                },
-              ),
+                      icon: const Icon(Icons.clear),
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _searchQuery = '');
+                      },
+                    ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -141,7 +139,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
               ),
               ..._categories.map(
-                    (category) => Padding(
+                (category) => Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: ChoiceChip(
                     label: Text(category.name),
@@ -174,29 +172,31 @@ class _MyHomePageState extends State<MyHomePage> {
 
     return Scaffold(
       appBar: AppBar(
-          title: const Text('Categories'),
+        title: const Text('Categories'),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: FilledButton.tonalIcon(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const RecipeDetails(),
-                  ),
-                );
-              },
-              icon: const Icon(Icons.shuffle, size: 18),
-              label: const Text('Random Recipe'),
-            ),
+          IconButton(
+            tooltip: 'Favorite Recipe',
+            icon: const Icon(Icons.favorite),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const FavoritesScreen()),
+              );
+            },
+          ),
+          IconButton(
+            tooltip: 'Random Recipe',
+            icon: const Icon(Icons.shuffle),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const RecipeDetails()),
+              );
+            },
           ),
         ],
-
       ),
       body: _buildBody(visibleCategories),
-
-
     );
   }
 }

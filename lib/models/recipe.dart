@@ -1,4 +1,5 @@
 class Recipe {
+  String id;
   String name;
   String instructions;
   List<String> ingredients;
@@ -6,6 +7,7 @@ class Recipe {
   String youtubeLink;
 
   Recipe({
+    required this.id,
     required this.name,
     required this.instructions,
     required this.ingredients,
@@ -23,6 +25,7 @@ class Recipe {
     }
 
     return Recipe(
+      id:data['idMeal'] as String,
       name: (data['strMeal'] as String?) ?? '',
       instructions: (data['strInstructions'] as String?) ?? '',
       ingredients: ingredients,
