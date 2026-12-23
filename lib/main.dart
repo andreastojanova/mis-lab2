@@ -4,8 +4,14 @@ import 'package:mis_lab2/screens/favorites_screen.dart';
 import 'package:mis_lab2/screens/recipe_details.dart';
 import 'package:mis_lab2/services/category_service.dart';
 import 'package:mis_lab2/widgets/categories_grid.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const MyApp());
 }
 

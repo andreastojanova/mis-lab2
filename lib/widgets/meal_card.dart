@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:mis_lab2/models/category.dart';
 import 'package:mis_lab2/models/meal.dart';
+import 'package:mis_lab2/models/recipe.dart';
 import 'package:mis_lab2/screens/recipe_details.dart';
+import 'package:mis_lab2/services/favourites_service.dart';
 
 class MealCard extends StatelessWidget {
   final Meal meal;
@@ -31,24 +32,69 @@ class MealCard extends StatelessWidget {
             ),
           );
         },
-
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (imageUrl.isNotEmpty)
-              SizedBox(
-                height: 140,
-                width: double.infinity,
-                child: Image.network(
-                  imageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    color: Colors.grey.shade200,
-                    alignment: Alignment.center,
-                    child: const Icon(Icons.broken_image_outlined),
+            SizedBox(
+              height: 140,
+              width: double.infinity,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (imageUrl.isNotEmpty)
+                    Image.network(
+                      imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        color: Colors.grey.shade200,
+                        alignment: Alignment.center,
+                        child: const Icon(Icons.broken_image_outlined),
+                      ),
+                    )
+                  else
+                    Container(
+                      color: Colors.grey.shade200,
+                      alignment: Alignment.center,
+                      child: const Icon(Icons.restaurant),
+                    ),
+                  Positioned(
+                    top: 6,
+                    right: 6,
+                    child: ListenableBuilder(
+                      listenable: FavoritesService.instance,
+                      builder: (context, _) {
+                        final isFave =
+                        FavoritesService.instance.isFavourite(meal.id);
+                        return IconButton(
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.white70,
+                          ),
+                          icon: Icon(
+                            isFave ? Icons.favorite : Icons.favorite_border,
+                            color: isFave ? Colors.red : Colors.black87,
+                          ),
+                          tooltip: isFave
+                              ? 'Remove from favorites'
+                              : 'Add to favorites',
+                          onPressed: () {
+                            FavoritesService.instance.toggleFavourite(
+                              Recipe(
+                                id: meal.id,
+                                name: meal.name,
+                                instructions: '',
+                                ingredients: const [],
+                                imageUrl: meal.imageUrl,
+                                youtubeLink: '',
+                              ),
+                            );
+                          },
+                        );
+                      },
+                    ),
                   ),
-                ),
+                ],
               ),
+            ),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(10),
